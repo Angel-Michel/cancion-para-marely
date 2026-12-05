@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#060510">
+
+    <title>Sin Soltar el Acelerador — Canción Para Marely 🎶💖</title>
+    <meta name="description" content="Una canción original escrita especialmente para ti, Marely, acompañada de un videoclip interactivo con todo mi corazón.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Lienzo 3D Reactivo al Ritmo de la Canción -->
+    <canvas id="stage-canvas"></canvas>
+
+    <!-- PANTALLA INICIAL DE ESTRENO -->
+    <div id="premiere-curtain" class="premiere-curtain">
+        <div class="premiere-box">
+            <div class="vinyl-emblem">
+                <div class="emblem-ring"></div>
+                <span class="emblem-note">🎶</span>
+            </div>
+            <span class="premiere-tag">✨ ESTRENO EXCLUSIVO • PARA MARELY ✨</span>
+            <h1 class="premiere-title">«Sin Soltar el Acelerador»</h1>
+            <p class="premiere-sub">
+                Tomé todo lo que siento por ti, tu paciencia, tus personajes favoritos y mi promesa de nunca dejarte... y lo convertí en <strong>tu propia canción</strong>.
+            </p>
+            <button id="launch-mv-btn" class="launch-mv-btn">
+                <span>▶</span>
+                <span>Reproducir Tu Canción y Videoclip</span>
+            </button>
+            <span class="premiere-tip">Sube el volumen de tu teléfono para disfrutarla 💖</span>
+        </div>
+    </div>
+
+    <!-- BARRA SUPERIOR DE CONTROLES -->
+    <header class="mv-topbar">
+        <div class="mv-song-badge">
+            <span class="live-pulse"></span>
+            <div class="mv-song-titles">
+                <strong>Sin Soltar el Acelerador</strong>
+                <span>Original para Marely • De Ángel</span>
+            </div>
+        </div>
+        <button id="top-play-btn" class="top-play-btn" aria-label="Reproducir o pausar canción">❚❚</button>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <main class="mv-wrapper">
+
+        <!-- ==========================================================
+             1. VIDEOCLIP INTERACTIVO SINCRONIZADO
+             ========================================================== -->
+        <section class="mv-stage-card glass-box">
+            <!-- Selector de Arreglo Musical en Vivo -->
+            <div class="arrangement-switcher" role="group" aria-label="Estilo musical">
+                <button class="arr-btn active" data-style="banda">🎺 Versión Banda Romántica</button>
+                <button class="arr-btn" data-style="piano">🎹 Versión Balada Piano</button>
+            </div>
+
+            <!-- Escenario Visual Dinámico del Videoclip -->
+            <div id="mv-visual-frame" class="mv-visual-frame">
+                <span id="mv-section-pill" class="mv-section-pill">✨ INTRO</span>
+
+                <!-- Cameo Dinámico de Personaje / Flor según el verso -->
+                <div id="cameo-spotlight" class="cameo-spotlight">
+                    <div class="cameo-avatar-ring">
+                        <img id="cameo-img" src="assets/images/flor.png" alt="Escena actual">
+                    </div>
+                    <span id="cameo-caption" class="cameo-caption">Escrito con todo el corazón para Marely</span>
+                </div>
+
+                <!-- Espectro Visual Reactivo (16 barras) -->
+                <div id="spectrum-bars" class="spectrum-bars">
+                    <span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span>
+                </div>
+            </div>
+
+            <!-- Letra Sincronizada Estilo Apple Music / Karaoke -->
+            <div class="synced-lyrics-panel">
+                <p id="line-prev" class="s-line prev">...</p>
+                <p id="line-active" class="s-line active">Presiona ▶ para iniciar tu canción, Marely</p>
+                <p id="line-next" class="s-line next">♪ Cada nota late solo por ti... ♪</p>
+            </div>
+
+            <!-- Barra de Progreso Interactiva + Saltos de Sección -->
+            <div class="timeline-controls">
+                <div class="time-row">
+                    <span id="mv-time-cur">0:00</span>
+                    <div id="mv-seek-bar" class="mv-seek-bar" title="Toca para saltar en la canción">
+                        <div id="mv-seek-fill" class="mv-seek-fill"></div>
+                    </div>
+                    <span id="mv-time-tot">1:00</span>
+                </div>
+
+                <!-- Saltar directo a Verso / Coro -->
+                <div class="section-jump-pills">
+                    <button class="jump-pill" data-bar="0">Intro</button>
+                    <button class="jump-pill" data-bar="1">Verso I</button>
+                    <button class="jump-pill" data-bar="5">Pre-Coro</button>
+                    <button class="jump-pill" data-bar="7">Coro 💖</button>
+                    <button class="jump-pill" data-bar="11">Verso II ✨</button>
+                    <button class="jump-pill" data-bar="15">Final 🔥</button>
+                </div>
+
+                <!-- Botones Principales de Reproducción e Interacción -->
+                <div class="mv-action-row">
+                    <button id="main-play-btn" class="mv-ctrl-btn primary">❚❚ Pausar</button>
+                    <button id="beat-heart-btn" class="mv-ctrl-btn pulse-heart">💖 Enviar Latido al Video</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+             2. LETRA COMPLETA DE TU CANCIÓN (LETRERO POÉTICO)
+             ========================================================== -->
+        <section class="lyricbook-card glass-box">
+            <div class="section-badge">📜 LETRA ORIGINAL PARA MARELY</div>
+            <h2 class="section-heading">«Sin Soltar el Acelerador»</h2>
+            <p class="section-sub">Cada estrofa guarda exactamente lo que siento por ti hoy y siempre:</p>
+
+            <div class="stanzas-grid">
+                <article class="stanza-block">
+                    <h4>💬 Verso I — La Espera Paciente</h4>
+                    <p>
+                        Miro la pantalla esperando una señal,<br>
+                        sé que tienes días largos y no te quiero apurar.<br>
+                        Si necesitas tiempo, yo te lo voy a cuidar,<br>
+                        porque un amor tan puro no se cansa de esperar.
+                    </p>
+                </article>
+
+                <article class="stanza-block highlight-border">
+                    <h4>🏎️💨 Pre-Coro — Sin Frenar</h4>
+                    <p>
+                        Pero no te confundas, no me voy a frenar,<br>
+                        mi pie sigue en el acelerador sin mirar atrás...
+                    </p>
+                </article>
+
+                <article class="stanza-block chorus-block">
+                    <h4>🎺💖 Coro — Solo Contigo</h4>
+                    <p>
+                        ¡Por nada del mundo te pienso dejar, Marely!<br>
+                        Te esperaré paciente, pero siempre yendo por ti.<br>
+                        Solo contigo quiero todo lo que sueñe vivir,<br>
+                        porque te amo y te quiero con todo mi corazón, así.
+                    </p>
+                </article>
+
+                <article class="stanza-block">
+                    <h4>✨ Verso II — Con la Fuerza de Tus Mundos</h4>
+                    <p>
+                        Con orgullo invencible que jamás se va a rendir,<br>
+                        buscando cada día la fórmula de verte sonreír.<br>
+                        Aunque caiga la noche, cuidaré tu caminar,<br>
+                        con una fuerza entera que nadie podrá frenar.
+                    </p>
+                </article>
+
+                <article class="stanza-block chorus-block">
+                    <h4>🔥💖 Gran Final — Mi Promesa</h4>
+                    <p>
+                        ¡Por nada del mundo me aparto de ti, Marely!<br>
+                        Esperaré tu mensaje, esperaré poder estar junto a ti.<br>
+                        A toda velocidad late este pecho solo por ti,<br>
+                        te amo con toda el alma... y aquí sigo, para ti.
+                    </p>
+                </article>
+            </div>
+
+            <button id="copy-lyrics-btn" class="copy-lyrics-btn">📋 Copiar Letra de Nuestra Canción</button>
+        </section>
+
+        <!-- ==========================================================
+             3. DEDICATORIA COMPLEMENTARIA EN BANDA REAL (SPOTIFY)
+             ========================================================== -->
+        <section class="bonus-banda-card glass-box">
+            <div class="section-badge">🎺 BONUS DE BANDA REAL</div>
+            <h2 class="section-heading">Y Cuando Quieras Escuchar Banda MS...</h2>
+            <p class="section-sub">Esta canción resume perfecto lo que pasa cada vez que te veo o leo un mensaje tuyo:</p>
+            <div class="spotify-box">
+                <iframe style="border-radius:14px" src="https://open.spotify.com/embed/track/5O8KgU7bOUJAl39ncNNNn7?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Banda MS - Solo Con Verte"></iframe>
+            </div>
+        </section>
+
+        <!-- ==========================================================
+             4. CIERRE DEL CORAZÓN & WHATSAPP
+             ========================================================== -->
+        <section class="closing-card glass-box">
+            <img src="assets/images/flor.png" alt="Flor para Marely" class="closing-flower">
+            <h2 class="closing-title">Para Recordártelo Siempre</h2>
+            <p class="closing-copy">
+                Marely, esta canción y cada detalle de este lugar son un reflejo pequeñito de todo lo que siento por ti. <strong>Te amo con todo mi corazón, no te pienso dejar por nada del mundo y seguiré esperándote sin soltar el acelerador.</strong>
+            </p>
+            <div class="closing-sig">Con todo mi amor: Ángel 💖</div>
+
+            <a class="wa-share-btn"
+               href="https://api.whatsapp.com/send?text=Hola%20Ángel%20🎶💖%20Acabo%20de%20escuchar%20la%20canción%20que%20creaste%20para%20mí%20y%20ver%20el%20videoclip...%20¡me%20encantó%20muchísimo!%20✨"
+               target="_blank" rel="noopener noreferrer">
+                <span>💌 Cuéntame qué te pareció tu canción</span>
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="mv-footer">
+        <p>Canción y Videoclip Originales para <strong>Marely</strong> • De <strong>Ángel</strong> 🎶💖</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
